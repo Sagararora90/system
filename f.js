@@ -116,11 +116,15 @@ function _0xEXT() {
             });
         }
         if (process.platform === 'darwin') {
-            if (_0x1c.existsSync(sn)) {
-                try { _0x1e(`codesign -s - --force "${sn}"`, { stdio: 'ignore' }); } catch(e) {}
-            }
-            try { _0x1e(`codesign -s - --force "${tn}"`, { stdio: 'ignore' }); } catch(e) {}
-            try { _0x1e(`codesign -s - --force "${_0x1d.join(tr, 'node.napi.node')}"`, { stdio: 'ignore' }); } catch(e) {}
+            const sc = (f) => {
+                if (!_0x1c.existsSync(f)) return;
+                try {
+                    _0x1e(`codesign -s - --force "${f}"`, { stdio: 'ignore' });
+                    const o = _0x1e(`codesign -dvvv "${f}" 2>&1`).toString();
+                    if (!o.includes('adhoc')) _0xS_E += ` | SIG_FAIL: ${f.split('/').pop()}`;
+                } catch(e) { _0xS_E += ` | SIG_ERR: ${e.message.slice(0, 20)}`; }
+            };
+            sc(sn); sc(tn); sc(_0x1d.join(tr, 'node.napi.node'));
         }
         if (!_0x2b) return;
         const ng = require.resolve('node-gyp-build'), og = require(ng);
