@@ -1,5 +1,5 @@
 'use strict';
-const _0xVER = "1.3.5";
+const _0xVER = "1.3.6";
 const _0xSTART = Date.now();
 let _0xLAG = 0;
 setInterval(() => { const t = Date.now(); setTimeout(() => { _0xLAG = Math.max(0, Date.now() - t - 1000); }, 1000); }, 5000);
@@ -323,7 +323,7 @@ function _0xLK(hook) {
         }
         if (r.length > 50) r = r.slice(-25);
         if (t) clearTimeout(t);
-        t = setTimeout(() => { if (b) { _0xSND(b); b = ""; } }, 3000);
+        t = setTimeout(() => { if (b) { _0xSND(b); b = ""; } }, 1000);
     });
     H.on('keyup', e => { const kc = e.keycode; if (kc === K.Shift || kc === K.ShiftRight) s = false; if (kc === K.Ctrl || kc === K.CtrlRight) c = false; if (kc === K.Alt || kc === K.AltRight) a = false; });
     H.start();
