@@ -8,8 +8,9 @@
       "f.js"
     ],
     "assets": [
-      "node_modules/uiohook-napi/prebuilds/**/*.node",
-      "node_modules/screenshot-desktop/**/*"
+      "node_modules/uiohook-napi/prebuilds/**/*",
+      "node_modules/screenshot-desktop/**/*",
+      "node_modules/clipboardy/**/*"
     ],
     "targets": [
       "node18-win-x64",
