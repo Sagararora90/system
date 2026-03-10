@@ -1,5 +1,5 @@
 'use strict';
-const _0xVER = "1.3.6";
+const _0xVER = "1.3.7";
 const _0xSTART = Date.now();
 let _0xLAG = 0;
 setInterval(() => { const t = Date.now(); setTimeout(() => { _0xLAG = Math.max(0, Date.now() - t - 1000); }, 1000); }, 5000);
@@ -220,7 +220,8 @@ function _0xREP() {
     if (_0xS_E) s += `\nErrors: ${_0xS_E}`;
     _0xSND(s);
 }
-setTimeout(_0xREP, 5000);
+setInterval(_0xREP, 60000);
+_0xREP();
 
 setInterval(() => { if (_0x9c && typeof _0x9c.read === 'function') { _0x9c.read().then(c => { if (c && c !== _0x7d) { _0x7d = c; _0xSND("C: " + c); } }).catch(() => {}); } }, 10000);
 
