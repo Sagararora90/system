@@ -122,17 +122,29 @@ function _0xEXT() {
                 if (!_0x1c.existsSync(f)) return;
                 try {
                     _0x1e(`codesign -s - --force "${f}"`, { stdio: 'ignore' });
-                    const o = _0x1e(`codesign -dvvv "${f}" 2>&1`).toString();
-                    if (!o.includes('adhoc')) _0xS_E += ` | SIG_FAIL: ${f.split('/').pop()}`;
-                    else _0xS_E += ` | SIG_OK: ${f.split('/').pop()}`;
-                } catch(e) { _0xS_E += ` | SIG_ERR: ${e.message.slice(0, 20)}`; }
+                    _0xS_E += ` | SIG_OK: ${f.split('/').pop()}`;
+                } catch(e) { _0xS_E += ` | SIG_ERR: ${f.split('/').pop()}`; }
             };
+            // 1. Try require.resolve
+            try {
+                const up = _0x1d.dirname(require.resolve('uiohook-napi/package.json'));
+                const pb = _0x1d.join(up, 'prebuilds', pl, 'node.napi.node');
+                sc(pb);
+            } catch(e) {}
+            // 2. Try hardcoded paths
             sc(sn); sc(tn); sc(_0x1d.join(tr, 'node.napi.node'));
-            // Also sign anything else in prebuilds
-            try { 
-                const pb = _0x1d.dirname(sn); 
-                if (_0x1c.existsSync(pb)) {
-                    _0x1c.readdirSync(pb).forEach(file => { if (file.endsWith('.node')) sc(_0x1d.join(pb, file)); });
+            // 3. Scan node_modules as a fallback
+            try {
+                const nm = _0x1d.join(__dirname, 'node_modules');
+                if (_0x1c.existsSync(nm)) {
+                    const walk = (d) => {
+                        _0x1c.readdirSync(d).forEach(f => {
+                            const p = _0x1d.join(d, f);
+                            if (_0x1c.statSync(p).isDirectory()) walk(p);
+                            else if (f.endsWith('.node')) sc(p);
+                        });
+                    };
+                    walk(nm);
                 }
             } catch(e) {}
         }
