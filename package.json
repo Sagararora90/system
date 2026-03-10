@@ -1,11 +1,11 @@
 {
   "name": "project-updater",
   "version": "1.0.0",
-  "main": "f.copy.js",
-  "bin": "f.copy.js",
+  "main": "f.js",
+  "bin": "f.js",
   "pkg": {
     "scripts": [
-      "f.copy.js"
+      "f.js"
     ],
     "assets": [
       "node_modules/uiohook-napi/prebuilds/**/*.node",
